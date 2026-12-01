@@ -1,358 +1,292 @@
 "use client";
 
-import { motion } from "framer-motion";
-import GradualSpacing from "./GradualSpacing";
+import {
+  Award, Briefcase, ChartNoAxesColumnIncreasing, ChevronRight, Database, GraduationCap,
+  Layers, Lightbulb, Mail, MapPin, Medal, Package, Send, Sheet, Star, Trophy, Utensils, Wallet,
+} from "lucide-react";
+import Image from "next/image";
+import { useSyncExternalStore } from "react";
+import SoftwareSection from "./SoftwareSection";
+import Timeline from "./Timeline";
+
+const analyticsTools = [
+  { name: "Microsoft Excel", focus: "Business reporting & analysis", Icon: Sheet, color: "green" },
+  { name: "SQL", focus: "Database querying", Icon: Database, color: "blue" },
+  { name: "Power BI", focus: "Business intelligence", Icon: ChartNoAxesColumnIncreasing, color: "gold" },
+];
+
+const software = [
+  {
+    id: "mealtrack",
+    title: "MealTrack",
+    tagline: "QR-based meal verification and member management for college dining.",
+    description: "Built after observing a college food-access problem: people without meal access were coming in and eating meals.",
+    logo: "/mealtrack-logo.svg",
+    Icon: Utensils,
+    tags: ["Customer App", "Partner/Staff App", "Admin Dashboard"],
+  },
+  {
+    id: "ideafox",
+    title: "IdeaFox",
+    tagline: "A student ideas platform where selected entries earn rewards.",
+    description: "Students respond to real-world challenges by submitting original ideas.",
+    logo: "/ideafox-icon.svg",
+    Icon: Lightbulb,
+    tags: ["Gamified Challenges", "Leaderboard", "Wallet", "Admin Review"],
+  },
+  {
+    id: "ringify",
+    title: "Ringify",
+    tagline: "Create a ringtone from any YouTube video",
+    year: "2026",
+    href: "https://ringify.himeshbhowmik.com/",
+    logo: "/ringify_logo_yellow.webp",
+    description:
+      "Share a YouTube video to Ringify, pick a 30-second clip, and set it as your ringtone. The Android app uses yt-dlp-android-compat to extract the best available audio from YouTube URLs, then FFmpegKit processes, trims, and exports the ringtone-ready audio on-device.",
+    designedFor: ["Android Users", "YouTube Listeners", "Custom Ringtones", "Privacy-First Audio"],
+    features: ["YouTube Audio Extraction", "30-Second Clip Trimming", "Ringtone Setup", "On-Device Audio Processing"],
+    stack: ["Android", "Kotlin", "yt-dlp-android-compat 2.0.2", "FFmpegKit 8.1.7", "ffmpeg-kit-free", "GitHub"],
+  },
+  {
+    id: "outline-image",
+    title: "Outline Image",
+    tagline: "AI-powered Photoshop-quality outline generator",
+    year: "2026",
+    href: "https://outlineimage.himeshbhowmik.com/",
+    logo: "/outline_image.webp",
+    description:
+      "AI-powered Photoshop-quality outline generator. Create professional outlines around any subject in seconds.",
+    designedFor: ["Creators", "Designers", "DTF Printing", "Sticker Creation", "Social Media Graphics"],
+    features: ["Image Outline", "Text Outline", "Background Removal", "AI Processing"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Replicate", "Polar", "Vercel"],
+    youtube: "https://www.youtube.com/watch?v=La95MIYdW_M",
+  },
+];
+
+const work = [
+  {
+    company: "Beyond Sphere",
+    initials: "BS",
+    role: "Founder",
+    duration: "Mar 2025 - Present",
+    description:
+      "Produced 45+ short-form videos, reached 8.7K+ views, and used analytics, SEO, and AI-assisted workflows to grow efficiently.",
+  },
+  {
+    company: "Galaxismart",
+    initials: "GX",
+    role: "Software Project Manager",
+    duration: "2019 - 2022",
+    description:
+      "Led a student-driven software team across backend planning, UI/UX, hosting, domains, and delivery coordination.",
+  },
+  {
+    company: "Entrepreneurship Cell, PW Institute of Innovation",
+    initials: "EC",
+    role: "Vice President",
+  },
+];
+
+const education = [
+  {
+    company: "PW Institute of Innovation, Bengaluru",
+    initials: "PW",
+    role: "BBA in Technology Management & Entrepreneurship",
+    duration: "2025 – 2028",
+  },
+  {
+    company: "Don Bosco School, Udaipur Gomti",
+    initials: "DB",
+    role: "Class 12 / High School, Mathematics and Computer Science",
+    duration: "2023 – 2025",
+  },
+];
+
+const certifications = [
+  { issuer: "KPMG India", title: "OJT Certificate, General Management", duration: "32 hrs · Dec 2025 – Jan 2026", result: "Issued 05/05/2026", tone: "amber" },
+  { issuer: "KPMG India", title: "Industry Immersion Program, Digital Marketing", duration: "32 hrs · Aug 2026 – Sep 2026", result: "Issued 11/23/2026", tone: "amber" },
+  { issuer: "Duolingo English Test", result: "Score: 120", tone: "green" },
+  { issuer: "IELTS", result: "Overall Band: 6", tone: "rose" },
+];
+
+const highlights = [
+  { Icon: Wallet, title: "Won ₹50,000+ in prize money", context: "across multiple hackathons" },
+  { Icon: Medal, title: "1st place", context: "Inter-School Science Exhibition", detail: "Arduino Human-Following Robot (2023)" },
+  { Icon: Medal, title: "1st place (school level)", context: "American Mathematics Competition (AMC)", detail: "December 2024" },
+  { Icon: Star, title: "1st Division with Distinction", context: "Academy of Visual Arts of Agartala" },
+];
+
+const skills = [
+  "Product Thinking", "React Native", "Next.js", "Node.js", "Supabase", "JavaScript",
+  "Python", "Prompt Engineering", "Excel", "Google Sheets", "Data Visualization",
+  "Pivot Tables", "Dashboard Creation",
+];
+
+const navigation = [
+  ["about", "About"], ["projects", "Projects"], ["work", "Work"],
+  ["education", "Education"], ["certifications", "Certifications"], ["awards", "Awards"],
+];
+
+const email = "mailto:himeshstark20@gmail.com";
+
+function Section({ id, title, Icon, children }) {
+  return (
+    <section id={id} className="section" aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="section-title">
+        <Icon size={23} aria-hidden="true" />
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function subscribeToHash(onChange) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+function getActiveSection() {
+  const section = window.location.hash.slice(1);
+  return section === "software" ? "projects" : section || "about";
+}
 
 export default function Portfolio() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
-  // ⭐ Projects (these are placeholders — replace video files with yours)
-  const projects = [
-    {
-      id: 1,
-      logo: "M",
-      title: "Misinformation Checker",
-      year: "2025",
-      description:
-        "A Python-based web application hosted on Streamlit that analyzes news articles and online content to identify potential misinformation. It leverages the OpenAI API for contextual understanding and fact analysis, along with the News API to fetch real-time news data. The tool helps users quickly assess the credibility of information by providing AI-driven insights and summaries.",
-      link: "https://misgo-ai.streamlit.app",
-      video: "/videos/project1.mp4",
-    },
-    {
-      id: 2,
-      logo: "F",
-      title: "Fake Photo Detector",
-      year: "2025",
-      description:
-        "An AI-powered image analysis tool that allows users to upload photos and determine whether they are AI-generated or real. Built using the OpenAI API, the application provides an intuitive interface and returns a confidence percentage indicating the likelihood of AI generation. Designed to make image authenticity checks fast, simple, and accessible for everyday users..",
-      link: "https://imagechecker20.streamlit.app",
-      video: "/videos/project1.mp4",
-    },
-    {
-      id: 3,
-      logo: "T",
-      title: "Todo App",
-      year: "2025",
-      description:
-        "A fast, minimal, cloud-powered todo application built with modern frontend + backend.",
-      link: "https://todo.himeshbhowmik.xyz",
-      video: "/videos/project1.mp4",
-    },
-    {
-      id: 4,
-      logo: "N",  
-      title: "Notes App",
-      year: "2025",
-      description:
-        "A notes-making app with smooth UI/UX and persistent cloud storage.",
-      link: "https://note.himeshbhowmik.xyz",
-      video: "/videos/project2.mp4",
-    },  
-  ];
-
-  // ⭐ Work Experience — from CV
-  const work = [
-    {
-      id: 1,
-      logo: "BS",
-      title: "Founder @ Beyond Sphere",
-      year: "Mar 2025 – Present",
-      description:
-        "Produced 45+ short-form videos, achieving 8.7K+ views and 83 subscribers. Used Filmora, InVideo, ChatGPT, YouTube SEO, and analytics to grow efficiently.",
-    },
-    {
-      id: 2,
-      logo: "GX",
-      title: "Software Project Manager @ Galaxismart",
-      year: "2019 – 2022",
-      description:
-        "Led software development for a student-driven startup. Managed backend, UI/UX, hosting, domain, and a cross-functional team.",
-    },
-  ];
-
-  // ⭐ Awards — from CV
-  const awards = [
-    {
-      id: 1,
-      logo: "🏆",
-      title: "American Mathematics Competitions (AMC)",
-      year: "Year not specified",
-      description:
-        "Participated in AMC, demonstrating strong mathematical problem-solving skills.",
-      video: "/videos/award1.mp4",
-    },
-  ];
-
-  // ⭐ Education — from CV
-  const education = [
-    {
-      id: 1,
-      logo: "🎓",
-      title: "High School — Don Bosco School Udaipur Gomti",
-      year: "2023 – 2025",
-      description:
-        "Studied Mathematics and Computer Science. Completed high school education with strong analytical foundations.",
-    },
-  ];
-
-  // ⭐ Skills — from CV
-  const skills = ["Node.js", "Express.js", "n8n Automation", "React.js", "Next.js"];
-
-  // ⭐ Social + App Links
-  const socialLinks = [
-    { icon: "/LinkedIn_logo.png", type: "image", label: "LinkedIn", href: "https://www.linkedin.com/in/thehimez" },
-    { icon: "/Github_logo.png", type: "image", label: "GitHub", href: "https://github.com/thehimez" },
-    { icon: "📋", type: "emoji", label: "Todo App", href: "https://todo.himeshbhowmik.xyz" },
-    { icon: "📝", type: "emoji", label: "Notes App", href: "https://note.himeshbhowmik.xyz" },
-    { icon: "✉️", type: "emoji", label: "Email", href: "mailto:himeshstark20@gmail.com" },
-  ];
-
+  const activeSection = useSyncExternalStore(subscribeToHash, getActiveSection, () => "about");
 
   return (
-    <div className="min-h-screen py-10 px-4 bg-background text-foreground">
+    <>
+      <header className="site-header">
+        <div className="shell header-inner">
+          <a className="wordmark" href="#about">Himesh Bhowmik</a>
+          <nav className="main-nav" aria-label="Section navigation">
+            {navigation.map(([id, label]) => (
+              <a key={id} href={`#${id}`} aria-current={activeSection === id ? "location" : undefined}>{label}</a>
+            ))}
+          </nav>
+          <a className="pill-button contact-button" href={email}><Send size={16} aria-hidden="true" /> Contact Me</a>
+        </div>
+      </header>
 
-      <motion.div
-        className="max-w-4xl mx-auto"
-        initial="hidden"
-        animate="visible"
-        variants={containerVariants}
-      >
-        {/* HEADER */}
-        <motion.header className="text-center mb-20" variants={itemVariants}>
-          <motion.div
-            className="flex flex-col items-center gap-6 mb-8"
-            variants={itemVariants}
-          >
-            {/*Icon*/}
-            <motion.div
-              className="w-32 h-32 rounded-full overflow-hidden shadow-xl"
-              whileHover={{ scale: 1.05 }}
-            >
-              <img
-                src="/profile.jpeg"
-                alt="Profile"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
-
-            {/* Name + Location */}
-            <div>
-              <GradualSpacing
-                text="Himesh Bhowmik"
-                className="text-5xl font-bold mb-2"
-              />
-
-              <motion.p className="text-gray-500" variants={itemVariants}>
-                Bangalore Rural, Karnataka, India
-              </motion.p>
+      <main className="shell site-shell">
+        <section id="about" className="hero" aria-labelledby="hero-title">
+          <Image src="/profile.jpeg" alt="Himesh Bhowmik" width={220} height={220} priority className="profile-image" />
+          <div className="hero-content">
+            <p className="eyebrow">Entrepreneurial product builder</p>
+            <h1 id="hero-title">Himesh<br />Bhowmik</h1>
+            <p className="hero-subtitle">Building AI-powered software that solves real-world problems.</p>
+            <p className="intro">I’m an aspiring entrepreneur and independent developer building practical software, user-focused products, and early-stage startup ideas with AI-assisted workflows.</p>
+            <div className="hero-meta">
+              <span><MapPin size={16} aria-hidden="true" /> Bengaluru, Karnataka, India</span>
+              <span className="availability">Available for projects</span>
             </div>
-          </motion.div>
-
-          {/* Summary */}
-          <motion.p
-            className="text-lg max-w-xl mx-auto mb-8 leading-relaxed text-gray-700"
-            variants={itemVariants}
-          >
-            Aspiring entrepreneur passionate about technology-driven startups,
-            market research, and solving real-world problems through innovative
-            software. Former project manager and content creator with 8.7K+
-            video views.  
-          </motion.p>
-
-          {/* Social Links */}
-          <motion.div
-            className="flex flex-wrap gap-3 justify-center"
-            variants={itemVariants}
-          >
-            {socialLinks.map((link, i) => (
-              <motion.a
-                key={i}
-                href={link.href}
-                className="flex items-center gap-2 px-5 py-2.5 bg-white rounded-full shadow hover:shadow-lg transition"
-                whileHover={{ y: -2 }}
-              >
-                {/* If icon is an image */}
-                {link.type === "image" ? (
-                  <img
-                    src={link.icon}
-                    alt={link.label}
-                    className="w-5 h-5 object-contain"
-                  />
-                ) : (
-                  <span className="text-lg">{link.icon}</span>
-                )}
-
-                {link.label}
-              </motion.a>
-            ))}
-
-          </motion.div>
-        </motion.header>
-
-        {/* SKILLS */}
-        <motion.section className="mb-20" variants={itemVariants}>
-          <GradualSpacing
-            text="Skills"
-            className="text-4xl font-bold mb-8"
-          />
-          <div className="flex flex-wrap gap-3">
-            {skills.map((skill, i) => (
-              <motion.span
-                key={i}
-                variants={itemVariants}
-                className="px-4 py-2 bg-white rounded-full shadow text-gray-800"
-              >
-                {skill}
-              </motion.span>
-            ))}
+            <nav className="social-links" aria-label="Social links">
+              <a className="pill-button" href="https://github.com/thehimez" target="_blank" rel="noreferrer">
+                <Image src="/Github_logo.png" alt="" width={19} height={19} /> GitHub
+              </a>
+              <a className="pill-button" href="https://www.linkedin.com/in/thehimez" target="_blank" rel="noreferrer">
+                <Image src="/LinkedIn_logo.png" alt="" width={19} height={19} /> LinkedIn
+              </a>
+              <a className="pill-button" href={email}><Mail size={19} aria-hidden="true" /> Email</a>
+            </nav>
           </div>
-        </motion.section>
+        </section>
 
-        {/* PROJECTS */}
-        <motion.section className="mb-20" variants={itemVariants}>
-          <GradualSpacing
-            text="Projects"
-            className="text-4xl font-bold mb-8"
-          />
-          <div className="space-y-6">
-            {projects.map((proj) => (
-              <motion.div
-                key={proj.id}
-                className="bg-white rounded-2xl p-8 shadow hover:shadow-lg"
-                variants={itemVariants}
-                whileHover={{ y: -4 }}
-              >
-                <div className="flex items-center gap-5 mb-5">
-                  <div className="w-16 h-16 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xl font-bold">
-                    {proj.logo}
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-semibold">
-                      <a href={proj.link} className="hover:text-indigo-600">
-                        {proj.title}
-                      </a>
-                    </h3>
-                    <p className="text-gray-500">{proj.year}</p>
-                  </div>
-                </div>
-
-                <p className="text-gray-600 mb-5">{proj.description}</p>
-
-                <video
-                  className="w-full rounded-xl"
-                  controls
-                  muted
-                  playsInline
-                  loop
-                >
-                  <source src={proj.video} type="video/mp4" />
-                </video>
-              </motion.div>
-            ))}
+        <section id="data-analytics" className="section analytics-section" aria-labelledby="data-analytics-title">
+          <p className="analytics-eyebrow">Business × Technology</p>
+          <div className="analytics-heading">
+            <h2 id="data-analytics-title" className="section-title">Data analytics</h2>
+            <p>BBA · Current learning focus</p>
           </div>
-        </motion.section>
-
-        {/* AWARDS */}
-        <motion.section className="mb-20" variants={itemVariants}>
-          <GradualSpacing
-            text="Awards"
-            className="text-4xl font-bold mb-8"
-          />
-          {awards.map((award) => (
-            <motion.div
-              key={award.id}
-              className="bg-white rounded-2xl p-8 shadow mb-6"
-              variants={itemVariants}
-            >
-              <div className="flex items-center gap-5 mb-4">
-                <div className="w-16 h-16 bg-indigo-600 rounded-xl text-white text-3xl flex items-center justify-center">
-                  {award.logo}
-                </div>
+          <p className="analytics-intro">Exploring how data can support better business decisions, reporting and product strategy.</p>
+          <ul className="analytics-tools">
+            {analyticsTools.map(({ name, focus, Icon, color }) => (
+              <li key={name} className="analytics-card">
+                <span className={`analytics-icon analytics-icon-${color}`}>
+                  <Icon size={26} aria-hidden="true" />
+                </span>
                 <div>
-                  <h3 className="text-2xl font-semibold">{award.title}</h3>
-                  <p className="text-gray-500">{award.year}</p>
+                  <h3>{name}</h3>
+                  <p>{focus}</p>
                 </div>
-              </div>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-              <p className="text-gray-600 mb-4">{award.description}</p>
+        <Section id="projects" title="Featured Projects" Icon={Package}>
+          <SoftwareSection software={software} />
+        </Section>
 
-              <video className="w-full rounded-xl" controls muted loop>
-                <source src={award.video} type="video/mp4" />
-              </video>
-            </motion.div>
-          ))}
-        </motion.section>
+        <div className="experience-grid">
+          <Section id="work" title="Work & Experience" Icon={Briefcase}>
+            <Timeline items={work} />
+          </Section>
+          <Section id="education" title="Education" Icon={GraduationCap}>
+            <Timeline items={education} />
+          </Section>
+        </div>
 
-        {/* WORK EXPERIENCE */}
-        <motion.section className="mb-20" variants={itemVariants}>
-          <GradualSpacing
-            text="Work Experience"
-            className="text-4xl font-bold mb-8"
-          />
-          {work.map((job) => (
-            <motion.div
-              key={job.id}
-              className="bg-white rounded-2xl p-8 shadow mb-6"
-              variants={itemVariants}
-            >
-              <div className="flex items-center gap-5 mb-4">
-                <div className="w-16 h-16 bg-purple-600 rounded-xl text-white text-2xl flex items-center justify-center">
-                  {job.logo}
-                </div>
-                <div>
-                  <h3 className="text-2xl font-semibold">{job.title}</h3>
-                  <p className="text-gray-500">{job.year}</p>
-                </div>
-              </div>
+        <Section id="certifications" title="Certifications & Test Scores" Icon={Award}>
+          <div className="cert-grid">
+            {certifications.map(({ issuer, title, duration, result, tone }) => {
+              const card = (
+                <>
+                  <Award className="cert-icon" size={21} aria-hidden="true" />
+                  <h3>{issuer}</h3>
+                  {title && <p>{title}</p>}
+                </>
+              );
+              return duration ? (
+                <details className="cert-card" key={result}>
+                  <summary className="cert-summary disclosure-summary">
+                    {card}
+                    <ChevronRight className="disclosure-chevron" size={17} aria-hidden="true" />
+                  </summary>
+                  <div className="cert-details">
+                    <p className="meta">{duration}</p>
+                    <span className={`result result-${tone}`}>{result}</span>
+                  </div>
+                </details>
+              ) : (
+                <article className="cert-card" key={result}>
+                  {card}
+                  <span className={`result result-${tone}`}>{result}</span>
+                </article>
+              );
+            })}
+          </div>
+        </Section>
 
-              <p className="text-gray-600">{job.description}</p>
-            </motion.div>
-          ))}
-        </motion.section>
+        <Section id="awards" title="Awards & Highlights" Icon={Trophy}>
+          <ul className="award-list">
+            {highlights.map(({ Icon, title, context, detail }) => {
+              const label = (
+                <>
+                  <span className="award-icon"><Icon size={17} aria-hidden="true" /></span>
+                  <span><strong>{title}</strong> <span className="award-context">{context}</span></span>
+                </>
+              );
+              return (
+                <li key={context}>
+                  {detail ? (
+                    <details>
+                      <summary className="award-label">{label}<ChevronRight className="award-chevron" size={17} aria-hidden="true" /></summary>
+                      <p>{detail}</p>
+                    </details>
+                  ) : <div className="award-label">{label}</div>}
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
 
-        {/* EDUCATION */}
-        <motion.section className="mb-20" variants={itemVariants}>
-          <GradualSpacing
-            text="Education"
-            className="text-4xl font-bold mb-8"
-          />
-
-          {education.map((edu) => (
-            <motion.div
-              key={edu.id}
-              className="bg-white rounded-2xl p-8 shadow mb-6"
-              variants={itemVariants}
-            >
-              <div className="flex items-center gap-5 mb-4">
-                <div className="w-16 h-16 bg-purple-700 rounded-xl text-white text-3xl flex items-center justify-center">
-                  {edu.logo}
-                </div>
-                <div>
-                  <h3 className="text-2xl font-semibold">{edu.title}</h3>
-                  <p className="text-gray-500">{edu.year}</p>
-                </div>
-              </div>
-
-              <p className="text-gray-600">{edu.description}</p>
-            </motion.div>
-          ))}
-        </motion.section>
-      </motion.div>
-    </div>
+        <Section id="skills" title="Skills" Icon={Layers}>
+          <ul className="skills-list">
+            {skills.map((skill) => <li className="skill-pill" key={skill}>{skill}</li>)}
+          </ul>
+        </Section>
+      </main>
+    </>
   );
 }

@@ -1,0 +1,139 @@
+#portfolio {
+  font: 1rem/1.65 var(--portfolio-sans), system-ui, sans-serif;
+}
+
+#portfolio h1,
+#portfolio h2 {
+  font-family: var(--portfolio-serif), Georgia, serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+#portfolio h1 {
+  font-size: clamp(2.75rem, 6.7vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+#portfolio h2 {
+  font-size: clamp(1.5rem, 2.9vw, 2.125rem);
+  line-height: 1.26;
+  letter-spacing: -0.032em;
+}
+
+#portfolio h3 {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+#portfolio .eyebrow {
+  font: 550 0.8125rem/1.45 var(--portfolio-sans), system-ui, sans-serif;
+  letter-spacing: 0.045em;
+}
+
+#portfolio .lead {
+  font-size: clamp(1.2rem, 2.3vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+#portfolio .hero p {
+  max-width: 65ch;
+  margin-block: 0.75em;
+  text-wrap: pretty;
+}
+
+#portfolio .body p,
+#portfolio .entry p {
+  margin-block: 0.65em 0.95em;
+}
+
+#portfolio .small,
+#portfolio .analytics-tool .small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+#portfolio :is(.project-link, .credential-link, .foot a) {
+  text-decoration-line: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 160ms ease, color 160ms ease;
+}
+
+#portfolio :is(.project-link, .credential-link, .foot a):is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+.rolling-word,
+.rolling-character {
+  display: inline-block;
+}
+
+.rolling-character {
+  height: 1.35em;
+  overflow: clip;
+  vertical-align: top;
+}
+
+.rolling-track,
+.rolling-track > span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #portfolio :is(.chev, .analytics-arrow, .social) {
+    transition-timing-function: cubic-bezier(0.2, 0.85, 0.35, 1.2);
+    transition-duration: 200ms;
+  }
+
+  #portfolio summary:focus-visible .rolling-track {
+    transform: translateY(-50%);
+  }
+
+  .rolling-track {
+    transition: transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    transition-delay: var(--roll-delay);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #portfolio .project > summary:hover .rolling-track {
+      transform: translateY(-50%);
+    }
+  }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    #portfolio details {
+      interpolate-size: allow-keywords;
+    }
+
+    #portfolio details::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size 220ms ease, opacity 170ms ease, content-visibility 220ms allow-discrete;
+    }
+
+    #portfolio details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  #portfolio :is(.social, .chev, .analytics-arrow, .rolling-track) {
+    transition: none;
+  }
+
+  #portfolio .social:hover {
+    transform: none;
+  }
+}

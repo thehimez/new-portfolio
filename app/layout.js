@@ -1,5 +1,3 @@
-import "./globals.css";
-
 export const metadata = {
   title: "Himesh Bhowmik — Portfolio",
   description: "Personal portfolio website of Himesh Bhowmik.",
